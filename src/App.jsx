@@ -1,28 +1,21 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import ExplorerLayout from "./pages/ExplorerLayout";
-import FolderPage from "./pages/FolderPages";
-import GitHubFolder from "./pages/GitHubFolder";
-import './App.css'
+import Desktop from "./pages/Desktop";
+import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* The Layout wraps all pages */}
-        <Route path="/" element={<ExplorerLayout />}>
+        {/* The desktop is the landing page */}
+        <Route path="/" element={<Desktop />} />
 
-          {/* Default redirect to root folder */}
-          <Route index element={<Navigate to="/folder/root" replace />} />
+        {/* Deep links still open the right window on the desktop */}
+        <Route path="/folder/:folderId" element={<Desktop />} />
 
-          {/* Live GitHub repositories */}
-          <Route path="folder/github" element={<GitHubFolder />} />
-
-          {/* Dynamic route for different folders */}
-          <Route path="folder/:folderId" element={<FolderPage />} />
-        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
-export default App
+export default App;

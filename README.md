@@ -1,16 +1,48 @@
-# React + Vite
+# dev-drive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, slightly-3D portfolio for **Kyle Tristan Turno**, built with React + Vite.
 
-Currently, two official plugins are available:
+The landing page is a desktop: a menu bar, desktop icons, a magnifying dock, and draggable windows. Opening a window reveals the file-explorer interface used to browse the about, projects, and live GitHub folders.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Desktop landing page with live clock, app menu, desktop icons, and dock
+- Windows-style controls: minimize, maximize, true full screen, close (also `Ctrl/⌘ + W`), and a "Show desktop" button
+- Desktop always starts with no open windows — launch apps from the icons or dock
+- Dark/light mode toggle, saved to `localStorage`
+- Premium iOS-inspired light and dark materials
+- Projects folder redesigned as filterable project cards with notes preview
+- File-explorer app inside each window with a translucent sidebar and route-like folder navigation
+- 3D-tilt file tiles with a cursor-following glare, plus parallax wallpaper
+- Live GitHub repository sync (via the Vite dev proxy)
+- Responsive layout for desktop and mobile
+- Respects `prefers-reduced-motion`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Build & lint:
+
+```bash
+npm run build
+npm run lint
+```
+
+## GitHub token (optional)
+
+The GitHub folder reads `GITHUB_TOKEN` from `.env` through the Vite dev proxy so private repos can be included. The token never reaches the browser bundle. Copy `.env.example` to `.env` and add a token there to use it; without one, the folder shows public repositories only. Keep `.env` out of version control — it is already gitignored.
+
+## Structure
+
+- `src/pages/Desktop.jsx` — desktop shell, windows, dock
+- `src/pages/ExplorerLayout.jsx` — file-explorer app inside a window
+- `src/pages/FolderPages.jsx` — files and the about/profile hero
+- `src/pages/GitHubFolder.jsx` — live GitHub repos
+- `src/components/FileGrid.jsx` — 3D file tiles
+- `src/components/Notepad.jsx` — file preview sheet (rendered via portal)
+- `src/components/AuroraBackground.jsx` — parallax wallpaper
+- `src/css/Desktop.css` / `src/css/Explorer.css` — visual system

@@ -30,8 +30,9 @@ function iconFor(name) {
   return <FileText />;
 }
 
-export default function FolderPage() {
-  const { folderId } = useParams();
+export default function FolderPage({ folderId: folderIdProp }) {
+  const params = useParams();
+  const folderId = folderIdProp || params.folderId || "root";
   const files = fileSystem[folderId] || [];
   const [activeFile, setActiveFile] = useState(null);
 

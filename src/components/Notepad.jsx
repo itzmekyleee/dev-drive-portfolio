@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion as Motion, useReducedMotion } from "framer-motion";
 import { X, FileText } from "lucide-react";
 import "../css/Explorer.css";
@@ -14,7 +15,7 @@ export default function Notepad({ title, content, onClose }) {
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
 
-  return (
+  return createPortal(
     <Motion.div
       className="sheet-overlay"
       initial={{ opacity: 0 }}
@@ -58,6 +59,7 @@ export default function Notepad({ title, content, onClose }) {
           <p className="sheet-content">{content}</p>
         </div>
       </Motion.div>
-    </Motion.div>
+    </Motion.div>,
+    document.body
   );
 }
