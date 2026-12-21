@@ -681,8 +681,8 @@
   font-size: 12.5px;
   font-weight: 600;
   color: var(--label);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: var(--fill-soft);
+  border: 1px solid var(--material-hair);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
   transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease,
     border-color 0.2s ease;
@@ -691,8 +691,8 @@
 .hero-btn:hover,
 .hero-icon-btn:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--fill-hover);
+  border-color: var(--stroke-hover);
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.9);
 }
 
@@ -753,8 +753,8 @@
   padding: 10px 8px;
   border-radius: 12px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--fill-subtle);
+  border: 1px solid var(--material-hair);
 }
 
 .hero-stat strong {
@@ -931,7 +931,7 @@
   padding: 2px 8px;
   border-radius: 99px;
   color: var(--label-2);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-soft);
 }
 
 .file-meta .meta-dot {
@@ -1139,13 +1139,13 @@
   border-radius: 50%;
   border: none;
   color: var(--label-2);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-soft);
   transition: background 0.18s ease, color 0.18s ease;
 }
 
 .sheet-close:hover {
   color: var(--label);
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--fill-hover-strong);
 }
 
 .sheet-body {
@@ -1212,8 +1212,8 @@
   margin-top: 16px;
   padding: 3px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--fill-soft);
+  border: 1px solid var(--material-hair);
 }
 
 .projects-filter button {
@@ -1240,8 +1240,8 @@
   position: absolute;
   inset: 0;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fill-hover);
+  border: 1px solid var(--material-hair);
   box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.7);
 }
 
@@ -1269,12 +1269,8 @@
   text-align: left;
   overflow: hidden;
   color: var(--label);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.07),
-    rgba(255, 255, 255, 0.025)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, var(--fill-soft), var(--fill-subtle));
+  border: 1px solid var(--material-hair);
   box-shadow:
     0 12px 28px -20px rgba(0, 0, 0, 0.85),
     0 2px 6px rgba(0, 0, 0, 0.16),
@@ -1296,11 +1292,7 @@
 }
 
 .project-card:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.04)
-  );
+  background: linear-gradient(180deg, var(--fill-hover), var(--fill-soft));
   border-color: color-mix(in srgb, var(--project-accent) 45%, transparent);
   box-shadow:
     0 20px 40px -22px rgba(0, 0, 0, 0.9),
@@ -1333,7 +1325,7 @@
   font-size: 10px;
   font-weight: 600;
   color: var(--label-2);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-soft);
   white-space: nowrap;
 }
 
@@ -1376,8 +1368,8 @@
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--label-2);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--fill-soft);
+  border: 1px solid var(--material-hair);
 }
 
 .project-card-footer {

@@ -12,6 +12,7 @@ The landing page is a desktop: a menu bar, desktop icons, a magnifying dock, and
 - "Show desktop" button minimizes everything at once
 - Desktop always starts with no open windows — launch apps from the icons or dock
 - Dark/light mode toggle, saved to `localStorage`
+- Theme-aware hover, fill, and scrollbar tokens so light mode never washes out controls
 - Premium iOS-inspired light and dark materials
 - Projects folder redesigned as filterable project cards with notes preview
 - File-explorer app inside each window with a translucent sidebar and route-like folder navigation

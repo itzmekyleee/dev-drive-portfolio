@@ -72,10 +72,14 @@
   transition: background 0.16s ease, color 0.16s ease;
 }
 
-.menu-item:hover,
-.menu-logo:hover {
+.menu-item:hover {
   color: var(--label);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--fill-hover);
+}
+
+.menu-logo:hover {
+  background: var(--fill-hover-strong);
+  filter: brightness(1.08);
 }
 
 .menu-item-strong {
@@ -101,11 +105,11 @@
 
 .menu-status:hover {
   color: var(--label);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--fill-hover);
 }
 
 .menu-theme-toggle {
-  color: var(--ios-yellow);
+  color: var(--theme-toggle-color);
 }
 
 .menu-show-desktop:hover {
@@ -205,7 +209,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgba(48, 209, 88, 0.95);
+  color: var(--ios-green-ink);
   background: rgba(48, 209, 88, 0.1);
   border: 1px solid rgba(48, 209, 88, 0.24);
 }
@@ -277,7 +281,8 @@
 
 .welcome-btn:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--fill-hover);
+  border-color: var(--stroke-hover);
   box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9);
 }
 
@@ -337,7 +342,7 @@
 
 .desktop-icon:hover {
   transform: translateY(-5px) rotateX(10deg) rotateY(-10deg);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-hover);
 }
 
 .desktop-icon:active {
@@ -367,7 +372,7 @@
 }
 
 .desktop-icon:nth-child(2) .desktop-icon-art {
-  color: var(--ios-purple);
+  color: var(--ios-purple-ink);
 }
 
 .desktop-icon:nth-child(3) .desktop-icon-art {
@@ -375,7 +380,7 @@
 }
 
 .desktop-icon:nth-child(4) .desktop-icon-art {
-  color: var(--ios-green);
+  color: var(--ios-green-ink);
 }
 
 .desktop-icon-label {
@@ -487,7 +492,7 @@
 .window-control:hover,
 .window-control.is-active {
   color: var(--label);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--fill-hover);
 }
 
 .window-control.is-active {
@@ -586,7 +591,7 @@
 }
 
 .dock-app:nth-child(2) .dock-app-icon {
-  color: #bf5af2;
+  color: var(--ios-purple-ink);
 }
 
 .dock-app:nth-child(3) .dock-app-icon {
@@ -594,7 +599,7 @@
 }
 
 .dock-app:nth-child(4) .dock-app-icon {
-  color: #30d158;
+  color: var(--ios-green-ink);
 }
 
 .dock-app-icon {
