@@ -1,0 +1,9 @@
+/* ============================================================
+   dev-drive — app shell root
+   The visual system lives in index.css + css/Explorer.css.
+   ============================================================ */
+
+#root {
+  min-height: 100vh;
+  text-align: left;
+}
