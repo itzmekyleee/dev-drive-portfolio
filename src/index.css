@@ -232,8 +232,8 @@ html[data-theme="light"] .menu-bar {
 
 html[data-theme="light"] .menu-item:hover,
 html[data-theme="light"] .menu-status:hover,
-html[data-theme="light"] .window-tool:hover,
-html[data-theme="light"] .window-tool.is-active {
+html[data-theme="light"] .window-control:not(.window-control-close):hover,
+html[data-theme="light"] .window-control.is-active {
   color: #1c1c1e;
   background: rgba(0, 0, 0, 0.06);
 }

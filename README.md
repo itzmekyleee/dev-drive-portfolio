@@ -7,7 +7,9 @@ The landing page is a desktop: a menu bar, desktop icons, a magnifying dock, and
 ## Features
 
 - Desktop landing page with live clock, app menu, desktop icons, and dock
-- Windows-style controls: minimize, maximize, true full screen, close (also `Ctrl/⌘ + W`), and a "Show desktop" button
+- Windows-style title bar: app icon on the left; minimize, maximize/restore, full screen, and close on the right (also `Ctrl/⌘ + W`)
+- Springy opening animation with scale, blur, and a subtle 3D tilt
+- "Show desktop" button minimizes everything at once
 - Desktop always starts with no open windows — launch apps from the icons or dock
 - Dark/light mode toggle, saved to `localStorage`
 - Premium iOS-inspired light and dark materials

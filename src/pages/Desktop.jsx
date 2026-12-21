@@ -8,6 +8,7 @@ import {
 import {
   BatteryFull,
   Command,
+  Copy,
   Folder,
   Github,
   Home,
@@ -428,20 +429,8 @@ function DesktopWindow({
 }) {
   const x = useMotionValue(win.x);
   const y = useMotionValue(win.y);
-  const wasMaximized = useRef(false);
   const windowRef = useRef(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (win.maximized) {
-      x.set(8);
-      y.set(52);
-    } else if (wasMaximized.current) {
-      x.set(win.x);
-      y.set(win.y);
-    }
-    wasMaximized.current = win.maximized;
-  }, [win.maximized, win.x, win.y, x, y]);
 
   useEffect(() => {
     function syncFullscreen() {
@@ -460,25 +449,42 @@ function DesktopWindow({
     }
   }
 
-  const width = win.maximized
-    ? "min(1180px, calc(100vw - 32px))"
-    : "min(920px, calc(100vw - 48px))";
-  const height = win.maximized
-    ? "min(760px, calc(100dvh - 160px))"
-    : "min(600px, calc(100dvh - 190px))";
+  // Size is handled in CSS: `.is-maximized` and `.is-fullscreen` override these.
+  const width = "min(920px, calc(100vw - 48px))";
+  const height = "min(600px, calc(100dvh - 190px))";
 
   return (
     <Motion.section
       ref={windowRef}
       className={`desktop-window ${win.maximized ? "is-maximized" : ""} ${isFullscreen ? "is-fullscreen" : ""}`}
-      style={{ x, y, width, height, zIndex: win.z }}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+      style={{
+        x,
+        y,
+        width,
+        height,
+        zIndex: win.z,
+        transformOrigin: "50% 100%",
+        transformPerspective: 1200,
+      }}
+      initial={
+        reduce
+          ? { opacity: 0 }
+          : { opacity: 0, scale: 0.68, rotateX: -14, filter: "blur(8px)" }
+      }
+      animate={
+        reduce
+          ? { opacity: 1 }
+          : { opacity: 1, scale: 1, rotateX: 0, filter: "blur(0px)" }
+      }
+      exit={
+        reduce
+          ? { opacity: 0 }
+          : { opacity: 0, scale: 0.86, filter: "blur(4px)" }
+      }
       transition={
         reduce
           ? { duration: 0.12 }
-          : { type: "spring", stiffness: 320, damping: 28 }
+          : { type: "spring", stiffness: 300, damping: 24, mass: 0.9 }
       }
       drag={!win.maximized && !reduce && !isFullscreen}
       dragConstraints={workspaceRef}
@@ -489,71 +495,70 @@ function DesktopWindow({
       aria-label={`${win.title} window`}
     >
       <header className="window-titlebar" onDoubleClick={() => onMaximize(win.id)}>
-        <div className="traffic-lights">
+        <span className="window-title-icon">{win.smallIcon}</span>
+        <span className="window-title">{win.title}</span>
+
+        <div className="window-controls">
           <button
             type="button"
-            className="traffic traffic-close"
-            onClick={(event) => {
-              event.stopPropagation();
-              onClose(win.id);
-            }}
-            aria-label={`Close ${win.title}`}
-          >
-            <X size={9} strokeWidth={3} />
-          </button>
-          <button
-            type="button"
-            className="traffic traffic-min"
+            className="window-control"
             onClick={(event) => {
               event.stopPropagation();
               onMinimize(win.id);
             }}
+            onDoubleClick={(event) => event.stopPropagation()}
             aria-label={`Minimize ${win.title}`}
+            title="Minimize"
           >
-            <Minus size={9} strokeWidth={3} />
+            <Minus size={14} strokeWidth={2.2} />
           </button>
+
           <button
             type="button"
-            className="traffic traffic-max"
+            className="window-control"
             onClick={(event) => {
               event.stopPropagation();
               onMaximize(win.id);
             }}
+            onDoubleClick={(event) => event.stopPropagation()}
             aria-label={`${win.maximized ? "Restore" : "Maximize"} ${win.title}`}
+            title={win.maximized ? "Restore" : "Maximize"}
           >
-            {win.maximized ? <Square size={7} strokeWidth={3} /> : <Square size={8} strokeWidth={2.6} />}
+            {win.maximized ? (
+              <Copy size={12} strokeWidth={2.2} />
+            ) : (
+              <Square size={12} strokeWidth={2.2} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`window-control ${isFullscreen ? "is-active" : ""}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleFullscreen();
+            }}
+            onDoubleClick={(event) => event.stopPropagation()}
+            aria-label={`${isFullscreen ? "Exit" : "Enter"} full screen for ${win.title}`}
+            title={isFullscreen ? "Exit full screen" : "Full screen"}
+          >
+            {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+          </button>
+
+          <button
+            type="button"
+            className="window-control window-control-close"
+            onClick={(event) => {
+              event.stopPropagation();
+              onClose(win.id);
+            }}
+            onDoubleClick={(event) => event.stopPropagation()}
+            aria-label={`Close ${win.title}`}
+            title="Close (Ctrl/⌘ + W)"
+          >
+            <X size={14} strokeWidth={2.4} />
           </button>
         </div>
-
-        <span className="window-title">{win.title}</span>
-        <button
-          type="button"
-          className="window-close-label"
-          onClick={(event) => {
-            event.stopPropagation();
-            onClose(win.id);
-          }}
-          onDoubleClick={(event) => event.stopPropagation()}
-          aria-label={`Close window: ${win.title}`}
-          title="Close window (Ctrl/⌘ + W)"
-        >
-          <X size={13} strokeWidth={2.6} />
-          <span>Close</span>
-        </button>
-        <button
-          type="button"
-          className={`window-tool ${isFullscreen ? "is-active" : ""}`}
-          onClick={(event) => {
-            event.stopPropagation();
-            toggleFullscreen();
-          }}
-          onDoubleClick={(event) => event.stopPropagation()}
-          aria-label={`${isFullscreen ? "Exit" : "Enter"} full screen for ${win.title}`}
-          title={isFullscreen ? "Exit full screen" : "Full screen"}
-        >
-          {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-        </button>
-        <span className="window-title-icon">{win.smallIcon}</span>
       </header>
 
       <div className="window-body">
